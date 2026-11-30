@@ -239,6 +239,20 @@
             opacity: 0.96;
         }
 
+        .section-title {
+            margin: 0 0 8px;
+            color: var(--fg);
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            opacity: 0.96;
+        }
+
+        #allZonesWrapper {
+            margin-bottom: 18px;
+        }
+
         summary::-webkit-details-marker {
             display: none;
         }
@@ -461,10 +475,10 @@
             <summary>Favorites (<span id="favoritesCount">0</span>)</summary>
             <div id="featuredZones"></div>
         </details>
-        <details id="allZonesWrapper" open>
-            <summary id="allGamesSummary">All Games</summary>
+        <section id="allZonesWrapper" aria-labelledby="allGamesSummary">
+            <h2 id="allGamesSummary" class="section-title">All Games</h2>
             <div id="container">Loading...</div>
-        </details>
+        </section>
     </main>
 
     <div id="zoneViewer">
