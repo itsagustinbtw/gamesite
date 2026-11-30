@@ -261,6 +261,7 @@
   </main>
 
   <script src="theme-store.js"></script>
+  <script src="site-settings.js"></script>
   <script>
     const defaultPalette = {
       bg: '#121212',
@@ -271,6 +272,7 @@
     };
 
     const DEFAULT_HALLOWEEN_BG = 'grunge-halloween-background-with-evil-pumpkins-scary-ghost_1048-12867.avif';
+    const DEFAULT_XMAS_BG = 'xmas-background.webp';
 
     function applyPalette(palette) {
       const root = document.documentElement;
@@ -304,7 +306,8 @@
 
       const customBg = await window.AguThemeStore.loadBackground();
       const halloweenOn = JSON.parse(localStorage.getItem('aguGamesHalloween') || 'false');
-      const active = halloweenOn ? (customBg || DEFAULT_HALLOWEEN_BG) : (customBg || '');
+      const xmasOn = JSON.parse(localStorage.getItem('aguGamesXmas') || 'false');
+      const active = halloweenOn ? (customBg || DEFAULT_HALLOWEEN_BG) : xmasOn ? DEFAULT_XMAS_BG : (customBg || '');
 
       if (active) {
         layer.style.backgroundImage = `url("${active}")`;
@@ -336,7 +339,7 @@
     loadPalette();
     applyPageBackground();
     window.addEventListener('storage', (event) => {
-      if (event.key === 'gamesitePalette' || event.key === 'aguGamesCustomBg' || event.key === 'aguGamesThemeVersion' || event.key === 'aguGamesHalloween' || event.key === 'aguGamesBgBlur') {
+      if (event.key === 'gamesitePalette' || event.key === 'aguGamesCustomBg' || event.key === 'aguGamesThemeVersion' || event.key === 'aguGamesHalloween' || event.key === 'aguGamesXmas' || event.key === 'aguGamesBgBlur') {
         applyBackgroundBlur();
         loadPalette();
         applyPageBackground();

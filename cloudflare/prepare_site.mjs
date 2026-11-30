@@ -11,10 +11,16 @@ const siteFiles = [
   "news.html",
   "sagboy.html",
   "sagboy/index.html",
+  "sagboy/ripsa.png",
+  "sagboy/Miss you Sagboy.mp3",
   "game-host-config.js",
   "theme-store.js",
+  "site-settings.js",
   "agus4.png",
-  "grunge-halloween-background-with-evil-pumpkins-scary-ghost_1048-12867.avif"
+  "ripsa.png",
+  "Miss you Sagboy.mp3",
+  "grunge-halloween-background-with-evil-pumpkins-scary-ghost_1048-12867.avif",
+  "xmas-background.webp"
 ];
 
 await rm(outputDir, { recursive: true, force: true });

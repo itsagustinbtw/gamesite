@@ -44,4 +44,4 @@ The repository still has a GitHub Pages workflow in `.github/workflows/pages.yml
 
 ## Browser settings
 
-The title, favicon, color palette, and background image settings are stored in the browser's local storage. Large background images remain active for the current browser session if they exceed the browser's local-storage quota.
+The title, favicon, color palette, background blur, hidden themes, and game favorites save in this browser. Custom backgrounds are stored in IndexedDB. These settings stay on the device; if ChromeOS clears the site's browser data, they cannot be restored from another device. Type `xmasbg` on the home page to activate the hidden Christmas background. The attached animation is included as a smaller animated WebP for quicker loading.
