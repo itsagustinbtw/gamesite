@@ -284,29 +284,40 @@
             top: 4px;
             right: 4px;
             display: grid;
-            width: 30px;
-            height: 30px;
-            min-width: 30px;
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
             place-items: center;
             padding: 0;
-            border: 1px solid var(--line);
-            border-radius: 50%;
-            background: var(--bg);
+            border: 0;
+            border-radius: 0;
+            background: transparent;
             color: var(--fg);
-            font-size: 17px;
+            font-size: 21px;
             line-height: 1;
             text-align: center;
             opacity: 1;
             z-index: 2;
+            transition: color 0.15s ease, transform 0.15s ease;
         }
 
         .zone-item .favorite-toggle[aria-pressed="true"] {
             color: #ffbd36;
         }
 
+        .zone-item .favorite-toggle:hover {
+            background: transparent;
+            transform: scale(1.12);
+        }
+
         .zone-item > button:not(.favorite-toggle) {
-            padding-right: 40px;
+            box-sizing: border-box;
+            min-width: 0;
             min-height: 40px;
+            padding-right: 38px;
+            line-height: 1.25;
+            white-space: normal;
+            overflow-wrap: anywhere;
         }
 
         .zone-item .favorite-toggle:focus-visible {
