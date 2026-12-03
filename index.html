@@ -6,12 +6,13 @@
     <title>AGU Games</title>
     <style>
         :root {
-            --bg: #121212;
+            --bg: #000000;
             --fg: #ffffff;
-            --line: #212121;
-            --panel: #ff5900;
-            --card: #ff5900;
+            --line: #ffffff;
+            --panel: #000000;
+            --card: #000000;
             --bg-blur: 1.5px;
+            --favorite-active-color: #ffcc00;
         }
 
         * { box-sizing: border-box; }
@@ -316,7 +317,7 @@
         }
 
         .zone-item .favorite-toggle[aria-pressed="true"] {
-            color: #ffbd36;
+           color: #ffcc00;
         }
 
         .zone-item .favorite-toggle:hover {
@@ -441,10 +442,10 @@
 
     <div class="palette-bar">
         <div class="customizer" aria-label="Customize colors">
-            <label>BG <input id="bgColor" type="color" value="#121212" aria-label="Background color"></label>
+            <label>BG <input id="bgColor" type="color" value="#000000" aria-label="Background color"></label>
             <label>TXT <input id="fgColor" type="color" value="#ffffff" aria-label="Text color"></label>
-            <label>LINE <input id="lineColor" type="color" value="#212121" aria-label="Line color"></label>
-            <label>PANEL <input id="panelColor" type="color" value="#ff5900" aria-label="Panel color"></label>
+            <label>LINE <input id="lineColor" type="color" value="#ffffff" aria-label="Line color"></label>
+            <label>PANEL <input id="panelColor" type="color" value="#000000" aria-label="Panel color"></label>
         </div>
     </div>
 
@@ -529,11 +530,11 @@
         let visibleCount = INITIAL_VISIBLE_GAMES;
 
         const defaultPalette = {
-            bg: '#121212',
+            bg: '#000000',
             fg: '#ffffff',
-            line: '#212121',
-            panel: '#ff5900',
-            card: '#ff5900'
+            line: '#ffffff',
+            panel: '#000000',
+            card: '#000000'
         };
 
         const halloweenPalette = {
