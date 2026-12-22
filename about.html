@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About</title>
+  <script>
+    try {
+      const palette = JSON.parse(localStorage.getItem('gamesitePalette') || '{}');
+      for (const key of ['--bg', '--fg', '--line', '--panel', '--card']) {
+        if (typeof palette[key] === 'string' && CSS.supports('color', palette[key])) {
+          document.documentElement.style.setProperty(key, palette[key]);
+        }
+      }
+    } catch {}
+  </script>
   <style>
     :root {
       --bg: #000000;
@@ -264,11 +274,11 @@
   <script src="site-settings.js"></script>
   <script>
     const defaultPalette = {
-      bg: '#121212',
+      bg: '#000000',
       fg: '#ffffff',
-      line: '#212121',
-      panel: '#ff5900',
-      card: '#ff5900'
+      line: '#ffffff',
+      panel: '#000000',
+      card: '#000000'
     };
 
     const DEFAULT_HALLOWEEN_BG = 'grunge-halloween-background-with-evil-pumpkins-scary-ghost_1048-12867.avif';
@@ -332,7 +342,6 @@
       } catch (error) {
         applyPalette(defaultPalette);
       }
-      applyPageBackground();
     }
 
     applyBackgroundBlur();

@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AGU Games</title>
+    <script>
+        try {
+            const palette = JSON.parse(localStorage.getItem('gamesitePalette') || '{}');
+            for (const key of ['--bg', '--fg', '--line', '--panel', '--card']) {
+                if (typeof palette[key] === 'string' && CSS.supports('color', palette[key])) {
+                    document.documentElement.style.setProperty(key, palette[key]);
+                }
+            }
+        } catch {}
+    </script>
     <style>
         :root {
             --bg: #000000;
@@ -559,12 +569,8 @@
                 root.style.setProperty(key, value);
             });
 
-            if (!document.body.classList.contains('halloween')) {
-                document.body.style.background = values['--bg'];
-                localStorage.setItem('gamesitePalette', JSON.stringify(values));
-            } else {
-                document.body.style.background = '';
-            }
+            document.body.style.background = document.body.classList.contains('halloween') ? '' : values['--bg'];
+            localStorage.setItem('gamesitePalette', JSON.stringify(values));
         }
 
         function loadPalette() {

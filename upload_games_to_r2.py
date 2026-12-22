@@ -4,6 +4,7 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 import argparse
+import mimetypes
 import os
 import shutil
 import subprocess
@@ -37,18 +38,33 @@ def main():
         missing = requested - {path.name for path in files}
         if missing:
             raise SystemExit(f"Game file(s) not found: {', '.join(sorted(missing))}")
+        companion_suffixes = {".js", ".wasm", ".pck", ".png"}
+        companions = {
+            companion
+            for game in files
+            for companion in game.parent.glob(f"{game.stem}.*")
+            if companion.is_file() and companion.suffix.lower() in companion_suffixes
+        }
+        files = sorted(set(files) | companions, key=lambda path: path.name.casefold())
     total_bytes = sum(path.stat().st_size for path in files)
-    print(f"Uploading {len(files):,} HTML games ({total_bytes / 1_000_000_000:.2f} GB) to R2 bucket {args.bucket!r}.")
+    print(f"Uploading {len(files):,} game files ({total_bytes / 1_000_000_000:.2f} GB) to R2 bucket {args.bucket!r}.")
 
     def upload(path):
         environment = os.environ.copy()
         environment["npm_config_cache"] = str(SITE_ROOT / ".wrangler" / "npm-cache")
 
         def put_file(object_name, file_path):
+            content_type = {
+                ".htm": "text/html; charset=utf-8",
+                ".html": "text/html; charset=utf-8",
+                ".js": "text/javascript; charset=utf-8",
+                ".pck": "application/octet-stream",
+                ".wasm": "application/wasm",
+            }.get(file_path.suffix.lower(), mimetypes.guess_type(file_path.name)[0] or "application/octet-stream")
             command = [
                 "npx", "--yes", "wrangler@4.156.0", "r2", "object", "put",
                 f"{args.bucket}/{object_name}", "--file", str(file_path), "--remote",
-                "--content-type", "text/html; charset=utf-8",
+                "--content-type", content_type,
                 "--content-disposition", "inline",
                 "--cache-control", "public, max-age=86400",
             ]
