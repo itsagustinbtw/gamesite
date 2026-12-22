@@ -866,11 +866,14 @@
         function buildLocalGameCatalog() {
             return localGameFiles.map((fileName, index) => {
                 const normalizedName = normalizeGameFileName(fileName);
-                const url = new URL(encodeURIComponent(fileName), localGameFolder).href;
+                const gameUrl = new URL(encodeURIComponent(fileName), localGameFolder);
+                if (fileName === 'cldokidokiliteratureclub.html') {
+                    gameUrl.searchParams.set('v', 'prosso-991dfc7');
+                }
                 return {
                     id: index + 1,
                     name: normalizedName,
-                    url,
+                    url: gameUrl.href,
                 };
             });
         }
