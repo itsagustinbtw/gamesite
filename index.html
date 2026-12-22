@@ -123,6 +123,26 @@
             max-width: 760px;
         }
 
+        #searchBar {
+            flex: 1;
+            min-width: 0;
+        }
+
+        #randomGameButton {
+            min-height: 36px;
+            border: 1px solid var(--line);
+            background: var(--panel);
+            color: var(--fg);
+            padding: 7px 10px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        #randomGameButton:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
         .customizer {
             display: flex;
             align-items: center;
@@ -446,6 +466,7 @@
             </nav>
             <div class="search-container">
                 <input type="text" id="searchBar" placeholder="Search games..." aria-label="Search games">
+                <button id="randomGameButton" type="button" disabled>Random Game</button>
             </div>
         </div>
     </header>
@@ -864,18 +885,23 @@
         }
 
         function buildLocalGameCatalog() {
-            return localGameFiles.map((fileName, index) => {
-                const normalizedName = normalizeGameFileName(fileName);
-                const gameUrl = new URL(encodeURIComponent(fileName), localGameFolder);
-                if (fileName === 'cldokidokiliteratureclub.html') {
-                    gameUrl.searchParams.set('v', 'prosso-v3-20261222-0237');
-                }
-                return {
-                    id: index + 1,
-                    name: normalizedName,
-                    url: gameUrl.href,
-                };
-            });
+            return localGameFiles
+                .map((fileName, index) => ({ fileName, index }))
+                .filter(({ fileName }) => fileName === 'clpolytrackworksnow.html' || !fileName.toLowerCase().includes('polytrack'))
+                .map(({ fileName, index }) => {
+                    const normalizedName = fileName === 'clpolytrackworksnow.html'
+                        ? 'Polytrack'
+                        : normalizeGameFileName(fileName);
+                    const gameUrl = new URL(encodeURIComponent(fileName), localGameFolder);
+                    if (fileName === 'cldokidokiliteratureclub.html') {
+                        gameUrl.searchParams.set('v', 'prosso-v3-20261222-0237');
+                    }
+                    return {
+                        id: index + 1,
+                        name: normalizedName,
+                        url: gameUrl.href,
+                    };
+                });
         }
         let zones = [];
 
@@ -1116,6 +1142,12 @@
             renderVisibleZones(filtered);
         }
 
+        function openRandomGame() {
+            if (!zones.length) return;
+            const randomIndex = Math.floor(Math.random() * zones.length);
+            openZone(zones[randomIndex]);
+        }
+
         function loadFavoriteIds() {
             try {
                 const values = JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]');
@@ -1173,6 +1205,7 @@
                 return;
             }
             zones.sort((a, b) => a.name.localeCompare(b.name));
+            document.getElementById('randomGameButton').disabled = false;
             loadFavoriteIds();
             updateGameCountLabel();
             renderFavorites();
@@ -1398,6 +1431,7 @@
         bindCardInteraction(container);
         bindCardInteraction(featuredZones);
         searchBar.addEventListener('input', filterZones);
+        document.getElementById('randomGameButton').addEventListener('click', openRandomGame);
         siteTitleInput.addEventListener('input', applySiteSettings);
         faviconInput.addEventListener('input', applySiteSettings);
         if (bgImageInput) {
